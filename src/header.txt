@@ -1,0 +1,159 @@
+import React from "react";
+import "../style.css"; // CSS file
+
+const Header = () => {
+  return (
+    <header id="masthead" className="site-header sticky">
+      <div id="header-top-section" className="header-top">
+        <div className="container">
+          {/* Logo Section */}
+          <div className="header-logo">
+            <aside className="widget logo widget_media_image">
+              <a href="https://www.sintoro.com.au/">
+                <img
+                  src="https://www.sintoro.com.au/wp-content/uploads/sintoro-logo-1.png"
+                  alt="Logo"
+                  className="logo-img"
+                />
+              </a>
+            </aside>
+          </div>
+
+          {/* Navigation Menu Section */}
+          <div className="header-nav-menu">
+            <nav id="site-navigation" className="main-navigation">
+              <div className="mega-menu-wrap">
+                {/* Toggle Button for Mobile */}
+                <div className="mega-menu-toggle">
+                  <div className="mega-toggle-blocks-left"></div>
+                  <div className="mega-toggle-blocks-center"></div>
+                  <div className="mega-toggle-blocks-right">
+                    <div className="mega-toggle-block">
+                      <button
+                        aria-label="Toggle Menu"
+                        className="mega-toggle-btn"
+                        type="button"
+                        aria-expanded="false"
+                      >
+                        <span className="mega-toggle-animated-box">
+                          <span className="mega-toggle-animated-inner"></span>
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Menu Items */}
+                <ul className="mega-menu">
+                  {/* Outsourced Marketing */}
+                  <li className="mega-menu-item has-children">
+                    <a href="https://www.sintoro.com.au/outsourced-marketing-team/?">
+                      Outsourced Marketing{" "}
+                      <span className="mega-indicator"></span>
+                    </a>
+                    <ul className="mega-sub-menu">
+                      <li>
+                        <a href="https://www.sintoro.com.au/outsourced-marketing-team/">
+                          Outsourced Marketing
+                        </a>
+                      </li>
+                      <li>
+                        <a href="https://www.sintoro.com.au/strategy/">
+                          Strategy
+                        </a>
+                      </li>
+                      <li>
+                        <a href="https://www.sintoro.com.au/lead-generation/">
+                          Lead Generation
+                        </a>
+                      </li>
+                      <li>
+                        <a href="https://www.sintoro.com.au/content-creation/">
+                          Content Creation
+                        </a>
+                      </li>
+                      <li>
+                        <a href="https://www.sintoro.com.au/creative-design/">
+                          Creative Design
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li className="mega-menu-item">
+                    <a href="https://www.sintoro.com.au/fractional-cmo/">
+                      Fractional CMO
+                    </a>
+                  </li>
+                  <li className="mega-menu-item">
+                    <a href="https://www.sintoro.com.au/sintoro-go-to-market/">
+                      Go to Market
+                    </a>
+                  </li>
+
+                  {/* About Us */}
+                  <li className="mega-menu-item has-children">
+                    <a href="https://www.sintoro.com.au/about-us">
+                      About Us <span className="mega-indicator"></span>
+                    </a>
+                    <ul className="mega-sub-menu">
+                      <li>
+                        <a href="https://www.sintoro.com.au/about-us/">
+                          About Us
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          href="https://careers.sintoro.com.au/"
+                        >
+                          Careers
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li className="mega-menu-item">
+                    <a href="https://www.sintoro.com.au/the-results/">
+                      The Results
+                    </a>
+                  </li>
+
+                  {/* News & Resources */}
+                  <li className="mega-menu-item has-children">
+                    <a href="https://www.sintoro.com.au/news/">
+                      News & Resources <span className="mega-indicator"></span>
+                    </a>
+                    <ul className="mega-sub-menu">
+                      <li>
+                        <a href="https://www.sintoro.com.au/news/">News</a>
+                      </li>
+                      <li>
+                        <a href="https://www.sintoro.com.au/resources/">
+                          Resources
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  {/* Call to Action */}
+                  <li className="mega-menu-item menu-bttn">
+                    <a href="https://www.sintoro.com.au/contact-us/">
+                      Let's Talk
+                    </a>
+                  </li>
+                </ul>
+
+                {/* Close Button */}
+                <button className="mega-close" aria-label="Close"></button>
+              </div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+};
+
+export default Header;

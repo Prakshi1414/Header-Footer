@@ -1,0 +1,614 @@
+import { FiMenu } from "react-icons/fi";
+import { FaChevronDown } from "react-icons/fa";
+
+function Header() {
+  return (
+    <header className="site-header">
+      <div className="header-top">
+        <div className="row">
+          <div className="col-md-3">
+            <div className="logo">
+              <a href="https://www.sintoro.com.au/">
+                <img
+                  src="https://www.sintoro.com.au/wp-content/uploads/sintoro-logo-1.png"
+                  alt="Sintoro"
+                />
+              </a>
+            </div>
+          </div>
+
+          {/*main navigation */}
+          <div className="col-sm-9">
+            <div id="header-nav-menu" className="header-menu">
+              <nav id="site-navigation" className="main-navigation">
+                <ul
+                  id="mega-menu-menu-1"
+                  className="mega-menu max-mega-menu mega-menu-horizontal nav-menu"
+                >
+                  <li className="mega-menu-item mega-menu-item-has-children">
+                    <a className="mega-menu-link" href="#">
+                      Outsourced Marketing
+                      <FaChevronDown size= {16} />
+                      <span className="mega-indicator"></span>
+                    </a>
+                    <ul className="mega-sub-menu">
+                      <li>
+                        <a className="mega-menu-link" href="#">
+                          Outsourced Marketing
+                        </a>
+                      </li>
+                      <li>
+                        <a className="mega-menu-link" href="#">
+                          Strategy
+                        </a>
+                      </li>
+                      <li>
+                        <a className="mega-menu-link" href="#">
+                          Lead Generation
+                        </a>
+                      </li>
+                      <li>
+                        <a className="mega-menu-link" href="#">
+                          Content Creation
+                        </a>
+                      </li>
+                      <li>
+                        <a className="mega-menu-link" href="#">
+                          Creative Design
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li className="mega-menu-item">
+                    <a className="mega-menu-link" href="#">
+                      Fractional CMO
+                    </a>
+                  </li>
+
+                  <li className="mega-menu-item">
+                    <a className="mega-menu-link" href="#">
+                      Go to Market
+                    </a>
+                  </li>
+
+                  <li className="mega-menu-item mega-menu-item-has-children">
+                    <a className="mega-menu-link" href="#">
+                      About Us
+                      <FaChevronDown size={16} />
+                      <span className="mega-indicator"></span>
+                    </a>
+
+                    <ul className="mega-sub-menu">
+                      <li>
+                        <a className="mega-menu-link" href="#">
+                          About Us
+                        </a>
+                      </li>
+                      <li>
+                        <a className="mega-menu-link" href="#">
+                          Careers
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li className="mega-menu-item">
+                    <a className="mega-menu-link" href="#">
+                      The Results
+                    </a>
+                  </li>
+
+                  <li className="mega-menu-item mega-menu-item-has-children">
+                    <a className="mega-menu-link" href="#">
+                      News & Resources
+                      <FaChevronDown size={16} />
+                      <span className="mega-indicator"></span>
+                    </a>
+
+                    <ul className="mega-sub-menu">
+                      <li>
+                        <a className="mega-menu-link" href="#">
+                          News
+                        </a>
+                      </li>
+                      <li>
+                        <a className="mega-menu-link" href="#">
+                          Resources
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li className="mega-menu-item mega-menu-bttn menu-bttn">
+                    <a className="mega-menu-link" href="#">
+                      Let's Talk
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+export default Header;
+
+
+
+
+
+
+
+
+
+
+.site-header {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: black;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  box-sizing: border-box;
+}
+
+.header-top {
+  max-width: 1363.2px;
+  height: 89px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  gap: 30px;
+  box-sizing: border-box;
+  font-style: normal !important;
+  font-family: poppins, sans-serif !important;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+}
+
+.header-menu,
+.main-navigation,
+.mega-menu-wrap,
+.mega-menu {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  max-width: 267.91px;
+  display: flex;
+  justify-content: start;
+  justify-items: start;
+  align-items: center;
+  padding: 15px 0 20px;
+  margin-left: 20px;
+}
+.logo img {
+  width: 400px;
+  height: 91px;
+  max-width: 238px;
+  max-height: 53px;
+}
+.header-menu {
+  width: 100%;
+}
+
+.main-navigation {
+  position: relative;
+  width: 100%;
+}
+.col-sm-9 {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.main-navigation, .col-sm-9, .mega-menu {
+  overflow: visible; /* important for absolute submenu */
+}
+
+.mega-menu {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  list-style: none;
+  gap: 5px; /* spacing between items */
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  height: auto;
+  align-items: center;
+}
+
+.mega-menu-item {
+  position: relative;
+}
+
+.mega-menu-link {
+  align-items: center;
+  transition: none;
+  white-space: nowrap;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  border: 0;
+  font-size: 20px;
+  box-sizing: border-box;
+  color: #fff;
+  display: flex;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  text-decoration: none;
+}
+
+.mega-menu-item:hover > .mega-menu-link {
+  color: #2563eb;
+}
+
+/* Sub Menu */
+
+.mega-sub-menu {
+  z-index: 9999;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  color: black;
+  background: #fff;
+  list-style: none;
+  padding: 10px 0;
+  min-width: 180px;
+  border: 1px solid #e5e7eb;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  z-index: 100;
+}
+
+.mega-menu-item:hover > .mega-sub-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.mega-sub-menu li a {
+  display: block;
+  padding: 8px 20px;
+  color: #000;
+  text-decoration: none;
+}
+
+.mega-sub-menu li a:hover {
+  color: #2563eb;
+}
+
+/* Button */
+
+.menu-bttn .mega-menu-link {
+  background: red;
+  color: #000;
+  padding: 3px 20px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+/* App ke main content ke liye */
+.main-content {
+  flex: 1;
+  min-height: 500px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Footer */
+.footer {
+  background: white;
+  padding: 20px 0;
+  margin: auto;
+  display: block;
+}
+
+.footer-container {
+  min-width: 1100.73px;
+  display: flex;
+  margin: 0 auto;
+  flex-direction: row; /* keep left and right in one row */
+  justify-content: space-between; /* space between left & right */
+  align-items: flex-start;
+  gap: 120px;
+  padding: 0 20px;
+  flex-wrap: nowrap; /* prevent wrapping */
+  box-sizing: border-box;
+}
+
+/* Left Section */
+.footer-left {
+  color: black;
+  max-width: 594px; /* adjust as needed */
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footer-logo {
+  width: 100%; /* auto fit inside left section */
+  margin-bottom: 20px;
+}
+
+.footer-text {
+  font-size: 22px;
+  line-height: 1.6;
+  color: #000;
+  margin-bottom: 25px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+}
+
+.social-icons {
+  display: flex;
+  gap: 14px;
+}
+
+.social-icons span {
+  width: 44px;
+  height: 44px;
+  background: #8b5cf6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Right Section */
+.footer-right {
+  min-width: 416px; /* adjust if needed */
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footer-menu {
+  min-width: 382.43;
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 400;
+  margin: 0;
+}
+
+.footer-menu li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  color: #6b0f1a;
+  position: relative;
+  cursor: pointer;
+  margin-bottom: 18px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+/* Underline on hover only */
+.footer-menu li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: currentColor;
+  transition: width 0.1s ease; /* smooth animation */
+}
+
+.footer-menu li:hover::after {
+  width: 100%;
+}
+
+.footer-menu li svg {
+  background: #ff2b2b;
+  color: #040000;
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  border-radius: 50%;
+  font-size: 14px;
+}
+
+.copyright {
+  font-size: 18px;
+  color: #444;
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 30px;
+    padding: 20px;
+  }
+
+  .footer-left,
+  .footer-right {
+    max-width: 100%;
+    align-items: center;
+  }
+}
+
+
+
+import { FaFacebookF, FaLinkedinIn, FaInstagram } from "react-icons/fa";
+import { IoIosArrowForward } from "react-icons/io";
+
+function Footer() {
+  return (
+    <footer className="footer">
+      <div className="footer-container">
+        {/* Left Section */}
+        <div className="footer-left">
+          <img
+            src="https://www.sintoro.com.au/wp-content/uploads/footer-logo-1.png"
+            alt="Sintoro Logo"
+            className="footer-logo"
+          />
+
+          <p className="footer-text">
+            We’ll help you build an approach that hits your goals, generating
+            more leads and new clients.
+          </p>
+
+          <div className="social-icons">
+            <span>
+              <FaFacebookF />
+            </span>
+            <span>
+              <FaLinkedinIn />
+            </span>
+            <span>
+              <FaInstagram />
+            </span>
+          </div>
+        </div>
+
+        {/* Right Section */}
+        <div className="footer-right">
+          <ul className="footer-menu">
+            {[
+              "Outsourced Marketing Team",
+              "Fractional CMO",
+              "Go to Market",
+              "Who we are",
+              "Careers",
+              "The Results",
+              "News & Resources",
+            ].map((item, index) => (
+              <li key={index}>
+                <IoIosArrowForward /> {item}
+              </li>
+            ))}
+          </ul>
+
+          <p className="copyright">Copyright © 2025 Sintoro.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export default Footer;
+
+
+
+/* Basic header styling */
+.site-header {
+  width: 100%;
+  background: rgb(113, 18, 18);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.header-top .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  flex-wrap: wrap;
+}
+
+/* Logo */
+.header-logo .logo-img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Navigation */
+.header-nav-menu {
+  display: flex;
+  align-items: center;
+}
+
+.mega-menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 20px;
+}
+
+.mega-menu-item a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 5px;
+  display: block;
+}
+
+.mega-menu-item.has-children:hover > .mega-sub-menu {
+  display: block;
+}
+
+.mega-sub-menu {
+  display: none;
+  position: absolute;
+  background: white;
+  color: black;
+  list-style: none;
+  padding: 10px 0;
+  margin: 0;
+  min-width: 200px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.mega-sub-menu li a {
+  color: black;
+  padding: 5px 20px;
+}
+
+.menu-bttn a {
+  background: #ff6600;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 5px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .header-top .container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .mega-menu {
+    flex-direction: column;
+    width: 100%;
+  }
+}
