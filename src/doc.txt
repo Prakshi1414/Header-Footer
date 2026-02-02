@@ -612,3 +612,6 @@ export default Footer;
     width: 100%;
   }
 }
+
+
+mer passs3 file hai index header.jsx and style.css abhi isme ek btn hai header me jisko mene background color nahi diya hai aur firbhi aa rha hai muje vo dekhna hai ka vo kaha add hora. abhi code bhot zhyada bada hai to mil nahi pa rha aap vo dhudh ke do ke button me me background color nahi de rhi firbhi kese lag rha hai aur btn ke under jo text hai vp center me chhiye btn ke under abhi me meri 3 no file bhejri dekh ke ye problem solve krdo

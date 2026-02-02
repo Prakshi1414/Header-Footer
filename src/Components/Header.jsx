@@ -1,7 +1,7 @@
 import React from "react";
 import "../style.css"; // CSS file
 import { useState } from "react";
-import { X, Menu } from "lucide-react";
+import { X } from "lucide-react";
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -13,13 +13,11 @@ const Header = () => {
           {/* Logo Section */}
           <div className="header-logo">
             <aside className="widget logo widget_media_image">
-              <a href="https://www.sintoro.com.au/">
-                <img
-                  src="https://www.sintoro.com.au/wp-content/uploads/sintoro-logo-1.png"
-                  alt="Logo"
-                  className="logo-img"
-                />
-              </a>
+              <img
+                src="https://www.sintoro.com.au/wp-content/uploads/sintoro-logo-1.png"
+                alt="Logo"
+                className="logo-img"
+              />
             </aside>
           </div>
 
@@ -33,7 +31,7 @@ const Header = () => {
                     className="mega-menu-toggle"
                     onClick={() => setMenuOpen(true)}
                   >
-                    <Menu size={55} />
+                    <i className="fa fa-bars" aria-hidden="true"></i>
                   </button>
                 )}
 
@@ -118,7 +116,7 @@ const Header = () => {
                   </li>
 
                   {/* Call to Action */}
-                  <li  className="mega-menu-item menu-bttn">
+                  <li className="mega-menu-item menu-bttn">
                     <a id="btnstyle">Let's Talk</a>
                   </li>
                 </ul>
