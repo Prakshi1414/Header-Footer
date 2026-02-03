@@ -49,6 +49,7 @@ const Header = () => {
                     className={`mega-menu-item has-children ${activeMenu === "outsourced" ? "active" : ""}`}
                   >
                     <a
+                      href="#"
                       onClick={() =>
                         setActiveMenu(
                           activeMenu === "outsourced" ? null : "outsourced",
@@ -56,26 +57,24 @@ const Header = () => {
                       }
                     >
                       Outsourced Marketing
-                      <MdArrowDropDown size={14} className="mega-indicator" />
+                      <MdArrowDropDown size={15} className="mega-indicator" />
                     </a>
                     <ul className="mega-sub-menu">
-                      <div className="sub-text-area">
-                        <li>
-                          <a id="subtext">Outsourced Marketing</a>
-                        </li>
-                        <li>
-                          <a id="subtext">Strategy</a>
-                        </li>
-                        <li>
-                          <a id="subtext">Lead Generation</a>
-                        </li>
-                        <li>
-                          <a id="subtext">Content Creation</a>
-                        </li>
-                        <li>
-                          <a id="subtext">Creative Design</a>
-                        </li>
-                      </div>
+                      <li>
+                        <a id="subtext">Outsourced Marketing</a>
+                      </li>
+                      <li>
+                        <a id="subtext">Strategy</a>
+                      </li>
+                      <li>
+                        <a id="subtext">Lead Generation</a>
+                      </li>
+                      <li>
+                        <a id="subtext">Content Creation</a>
+                      </li>
+                      <li>
+                        <a id="subtext">Creative Design</a>
+                      </li>
                     </ul>
                   </li>
 
@@ -91,12 +90,13 @@ const Header = () => {
                     className={`mega-menu-item has-children ${activeMenu === "about" ? "active" : ""}`}
                   >
                     <a
+                      href="#"
                       onClick={() =>
                         setActiveMenu(activeMenu === "about" ? null : "about")
                       }
                     >
                       About Us
-                      <MdArrowDropDown size={14} className="mega-indicator" />
+                      <MdArrowDropDown size={15} className="mega-indicator" />
                     </a>
                     <ul className="mega-sub-menu">
                       <li>
@@ -123,12 +123,13 @@ const Header = () => {
                     className={`mega-menu-item has-children ${activeMenu === "news" ? "active" : ""}`}
                   >
                     <a
+                      href="#"
                       onClick={() =>
                         setActiveMenu(activeMenu === "news" ? null : "news")
                       }
                     >
                       News & Resources
-                      <MdArrowDropDown size={14} className="mega-indicator" />
+                      <MdArrowDropDown size={15} className="mega-indicator" />
                     </a>
                     <ul className="mega-sub-menu">
                       <li>
