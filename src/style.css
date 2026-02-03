@@ -186,7 +186,7 @@
 /* =============== Media Queries =============== */
 @media (min-width: 1175px) and (max-width: 1250px) {
   .container {
-    width: 90% !important;
+    width: 100% !important;
     justify-content: start;
     align-items: center;
   }
@@ -217,6 +217,9 @@
 }
 
 @media (min-width: 800px) and (max-width: 1174px) {
+  .header-top{
+    width: 100%;
+  }
   .mega-menu-toggle {
     display: flex;
     float: left;
