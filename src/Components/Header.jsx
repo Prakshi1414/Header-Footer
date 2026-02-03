@@ -1,10 +1,11 @@
-import React from "react";
 import "../style.css"; // CSS file
 import { useState } from "react";
 import { X } from "lucide-react";
+import { MdArrowDropDown } from "react-icons/md";
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeMenu, setActiveMenu] = useState(null);
 
   return (
     <header id="masthead" className="site-header sticky">
@@ -41,30 +42,40 @@ const Header = () => {
                     className="menu-close"
                     onClick={() => setMenuOpen(false)}
                   >
-                    <X />
+                    <X size={24} className="close-icon" />
                   </div>
                   {/* Outsourced Marketing */}
-                  <li className="mega-menu-item has-children">
-                    <a>
+                  <li
+                    className={`mega-menu-item has-children ${activeMenu === "outsourced" ? "active" : ""}`}
+                  >
+                    <a
+                      onClick={() =>
+                        setActiveMenu(
+                          activeMenu === "outsourced" ? null : "outsourced",
+                        )
+                      }
+                    >
                       Outsourced Marketing
-                      <span className="mega-indicator"></span>
+                      <MdArrowDropDown size={14} className="mega-indicator" />
                     </a>
                     <ul className="mega-sub-menu">
-                      <li>
-                        <a id="subtext">Outsourced Marketing</a>
-                      </li>
-                      <li>
-                        <a id="subtext">Strategy</a>
-                      </li>
-                      <li>
-                        <a id="subtext">Lead Generation</a>
-                      </li>
-                      <li>
-                        <a id="subtext">Content Creation</a>
-                      </li>
-                      <li>
-                        <a id="subtext">Creative Design</a>
-                      </li>
+                      <div className="sub-text-area">
+                        <li>
+                          <a id="subtext">Outsourced Marketing</a>
+                        </li>
+                        <li>
+                          <a id="subtext">Strategy</a>
+                        </li>
+                        <li>
+                          <a id="subtext">Lead Generation</a>
+                        </li>
+                        <li>
+                          <a id="subtext">Content Creation</a>
+                        </li>
+                        <li>
+                          <a id="subtext">Creative Design</a>
+                        </li>
+                      </div>
                     </ul>
                   </li>
 
@@ -76,9 +87,16 @@ const Header = () => {
                   </li>
 
                   {/* About Us */}
-                  <li className="mega-menu-item has-children">
-                    <a>
-                      About Us <span className="mega-indicator"></span>
+                  <li
+                    className={`mega-menu-item has-children ${activeMenu === "about" ? "active" : ""}`}
+                  >
+                    <a
+                      onClick={() =>
+                        setActiveMenu(activeMenu === "about" ? null : "about")
+                      }
+                    >
+                      About Us
+                      <MdArrowDropDown size={14} className="mega-indicator" />
                     </a>
                     <ul className="mega-sub-menu">
                       <li>
@@ -101,9 +119,16 @@ const Header = () => {
                   </li>
 
                   {/* News & Resources */}
-                  <li className="mega-menu-item has-children">
-                    <a>
-                      News & Resources <span className="mega-indicator"></span>
+                  <li
+                    className={`mega-menu-item has-children ${activeMenu === "news" ? "active" : ""}`}
+                  >
+                    <a
+                      onClick={() =>
+                        setActiveMenu(activeMenu === "news" ? null : "news")
+                      }
+                    >
+                      News & Resources
+                      <MdArrowDropDown size={14} className="mega-indicator" />
                     </a>
                     <ul className="mega-sub-menu">
                       <li>

@@ -1,4 +1,7 @@
 /* Basic header styling */
+body {
+  font-family: "Poppins", sans-serif;
+}
 .site-header {
   width: 100%;
   background: black;
@@ -43,7 +46,7 @@
   margin: 0 !important;
   justify-content: flex-start !important;
   padding: 0 !important;
-  gap: 6px;
+  gap: 5px;
   font-size: 14px !important;
 }
 
@@ -53,6 +56,9 @@
 }
 .mega-menu-item a {
   font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   margin-top: -10px !important;
   font-size: 14px !important;
   color: rgb(20, 2, 2);
@@ -70,10 +76,8 @@
 }
 
 .mega-indicator::after {
-  content: "▼";
-  margin-left: 5px;
-  font-size: 0.5em;
-  color: rgb(255, 255, 255);
+  margin-top: 10px !important;
+  margin-left: 10px !important;
 }
 
 .mega-sub-menu {
@@ -90,12 +94,14 @@
   background: #f1f1f1 !important;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
   font-size: 14px;
-  opacity: 0;
   visibility: hidden;
   transform: translateY(10px); /* small smooth slide */
   transition:
     opacity 0.3s ease,
     transform 0.3s ease;
+}
+.sub-text-area {
+  background-color: white;
 }
 
 .mega-sub-menu ul {
@@ -107,8 +113,6 @@
   margin: 0 !important;
   padding: 0 !important;
 }
-
-/* Submenu shows on hover */
 .mega-menu li:hover > .mega-sub-menu,
 .mega-menu li:focus-within > .mega-sub-menu {
   opacity: 1;
@@ -144,15 +148,15 @@
 #btnstyle {
   text-align: center !important;
   height: auto;
-  padding: 9px 24px 9px 24px !important;
+  padding: 9px 18px 9px 18px !important;
   font-size: 15px;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
   color: black !important;
 }
 
 /* =============== Toggle Icon =============== */
 .mega-menu-toggle {
-  width: 52 px !important;
+  width: 52px !important;
   height: 55px !important;
   background: #ff2f2f;
   border-radius: 6px;
@@ -174,6 +178,9 @@
 }
 
 .menu-close {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
   position: absolute;
   top: 15px;
   right: 15px;
@@ -184,7 +191,10 @@
 }
 
 /* =============== Media Queries =============== */
-@media (min-width: 1175px) and (max-width: 1250px) {
+@media (min-width: 1180px) and (max-width: 1250px) {
+  .site-header {
+    width: 100%;
+  }
   .container {
     width: 100% !important;
     justify-content: start;
@@ -215,16 +225,44 @@
     font-size: 14px;
   }
 }
-
-@media (min-width: 800px) and (max-width: 1174px) {
-  .header-top{
+@media (min-width: 848px) and (max-width: 1179px) {
+  .site-header {
     width: 100%;
   }
+  /* ===== Right side menu ===== */
+  .mega-menu {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    top: 0;
+    right: -100%;
+    width: 90%;
+    max-width: 45%;
+    height: 100vh;
+    background: #ff2f2f;
+    flex-direction: column;
+    padding-top: 55px !important;
+    transition: right 0.4s ease;
+    z-index: 9999;
+  }
+
+  .mega-menu.mobile-active {
+    right: 0;
+  }
+
+  /* ===== Overlay ===== */
+  .menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 9997;
+  }
+
+  /* ===== Toggle button ===== */
   .mega-menu-toggle {
     display: flex;
-    float: left;
-    align-items: center;
-    justify-content: start;
+    width: 52px;
+    height: 55px;
     position: absolute;
     right: 20px;
     top: 50%;
@@ -232,97 +270,349 @@
     z-index: 9999;
   }
 
+  /* ===== Close icon ===== */
+  .menu-close {
+    position: absolute;
+    top: 8px;
+    left: -40px;
+    width: 45px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .mega-menu.mobile-active .menu-close {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* ===== Menu items ===== */
   .mega-menu-item {
-    width: 100% !important;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    margin-left: 20px;
-    justify-content: flex-start;
+    width: 100%;
     position: relative;
-    transition: all 0.3s ease;
+    height: auto;
+    overflow: visible;
   }
 
-  .mega-menu-item a {
-
-    color: #fff; /* text color in mobile menu */
-    font-size: 16px;
-    text-decoration: none;
+  .mega-menu-item > a {
+    width: 100%;
+    color: #fff;
+    font-size: 20px !important;
+    font-weight: 600;
     display: flex;
-    justify-content: flex-start;
-    padding-left: 28px !important;
-    line-height: 1.2;
+    justify-content: space-between;
     align-items: center;
-    gap: 8px; /* space between icon and text */
+    position: relative;
+    cursor: pointer;
+    padding-left: 20px !important;
     transition: all 0.3s ease;
   }
-  .mega-menu-item a,
-  .mega-menu-item a .mega-indicator {
-    margin: 0;
+
+  .mega-menu-item > a:hover::after,
+  .mega-menu-item.active > a::after {
+    width: 70px;
   }
 
-  /* Add hover animation for icon + text */
-  .mega-menu-item a:hover {
-    transform: translateX(5px);
-    background-color:#f1f1f1;
-    color: #000 !important; /* text color on hover */
+  /* ===== Active item ===== */
+  .mega-menu-item.active > a {
+    background: #fff;
+    color: #000 !important;
   }
 
-  .mega-menu-item a .mega-indicator {
-    transition: transform 0.3s ease;
-  }
-
-  .mega-menu-item a:hover .mega-indicator {
+  /* ===== Arrow rotate ===== */
+  .mega-menu-item.active .mega-indicator {
     transform: rotate(180deg);
   }
 
-  /* Show menu when open */
-  .mega-menu.mobile-active {
-    right: 0;
-  }
-  .menu-bttn{
-    margin-left: 20px !important;
-  }
-  #btnstyle {
-    color: white !important;
-  }
-
-
-  .mega-menu {
-    position: fixed;
-    top: 0;
-    right: -45%;
-    width: 45vw;
-    height: 100vh;
-    background: #ff2f2f;
-    flex-direction: column;
-    padding: 50px 20px 20px;
-    transition: 0.4s ease;
-    z-index: 9999;
-    display: flex;
-  }
-
-  .menu-close {
-    position: absolute;
-    top: 15px;
-    margin-right: 15px !important;
-    cursor: pointer;
-    color: white !important;
-    background: transparent;
-    border: none;
-
+  .mega-indicator {
     font-size: 24px;
-    z-index: 10001;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  /* ===== Sub menu (click based only) ===== */
+  .mega-sub-menu {
+    display: none;
+    position: static;
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    padding: 0;
+    background: #fff;
+    transition:
+      max-height 0.3s ease,
+      padding 0.3s ease;
+  }
+
+  .mega-menu-item.active > .mega-sub-menu {
+    max-height: 500px;
+    padding: 12px 0;
+    display: block;
+  }
+  .mega-menu-item.has-children > .mega-sub-menu {
+    display: block;
+    overflow: hidden;
+    padding: 0;
+    transition:
+      max-height 0.3s ease,
+      padding 0.3s ease;
+  }
+
+  .mega-menu-item.has-children.active > .mega-sub-menu {
+    max-height: 500px;
+    padding: 12px 0;
+    display: block;
+  }
+
+  /* ===== Sub menu text ===== */
+  .mega-sub-menu a#subtext {
+    color: #000;
+    padding: 2px 20px !important;
+    display: block;
+    font-size: 18px !important;
+    position: relative;
+  }
+
+  .mega-sub-menu a#subtext::after {
+    position: absolute;
+    left: 0;
+    bottom: 6px;
+    width: 0;
+    height: 2px;
+    background: #1e90ff;
+    transition: width 0.3s ease;
+  }
+
+  .mega-sub-menu a#subtext:hover::after {
+    width: 100%;
+  }
+
+  /* ===== Button ===== */
+  .menu-bttn {
+    width: 50%;
+    height: 100%;
+    margin-top: 30px !important;
+  }
+
+  #btnstyle {
+    display: inline-block;
+    margin-left: 20px !important;
+    background: #871414 !important;
+    color: #ff2f2f !important;
+    padding: 12px 26px !important;
+    border-radius: 3px;
+    font-size: 18px;
+  }
+  .mega-menu-item svg {
+    width: 24px;
+    height: 24px;
   }
 }
 
-@media (min-width: 768px) and (max-width: 991px) {
+@media (min-width: 767px) and (max-width: 847px) {
+  .site-header {
+    width: 100%;
+  }
+
+  /* ===== Right side menu ===== */
+  .mega-menu {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    top: 0;
+    right: -100%; /* initially hidden */
+    width: 75%; /* default for small screens */
+    max-width: none; /* remove max-width limit */
+    height: 100vh;
+    background: #ff2f2f;
+    padding-top: 55px !important;
+    transition:
+      right 0.4s ease,
+      width 0.4s ease;
+    z-index: 9999;
+  }
+
+  .mega-menu.mobile-active {
+    right: 0;
+  }
+
+  /* ===== Overlay ===== */
+  .menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 9997;
+  }
+
+  /* ===== Toggle button ===== */
+  .mega-menu-toggle {
+    display: flex;
+    width: 52px;
+    height: 55px;
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 9999;
+  }
+
+  /* ===== Close icon ===== */
+  .menu-close {
+    position: absolute;
+    top: 8px;
+    left: -40px;
+    width: 45px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .mega-menu.mobile-active .menu-close {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* ===== Menu items ===== */
+  .mega-menu-item {
+    width: 100%;
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+
+  .mega-menu-item > a {
+    width: 100%;
+    color: #fff;
+    font-size: 20px !important;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    padding-left: 20px !important;
+    transition: all 0.3s ease;
+  }
+
+  .mega-menu-item > a:hover::after,
+  .mega-menu-item.active > a::after {
+    width: 70px;
+  }
+
+  /* ===== Active item ===== */
+  .mega-menu-item.active > a {
+    background: #fff;
+    color: #000 !important;
+  }
+
+  /* ===== Arrow rotate ===== */
+  .mega-menu-item.active .mega-indicator {
+    transform: rotate(180deg);
+  }
+
+  .mega-indicator {
+    font-size: 24px;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  /* ===== Sub menu (click based only) ===== */
+  .mega-sub-menu {
+    display: none;
+    position: static;
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    padding: 0;
+    background: #fff;
+    transition:
+      max-height 0.3s ease,
+      padding 0.3s ease;
+  }
+
+  .mega-menu-item.active > .mega-sub-menu {
+    max-height: 500px;
+    padding: 12px 0;
+    display: block;
+  }
+
+  .mega-menu-item.has-children > .mega-sub-menu {
+    display: block;
+    overflow: hidden;
+    padding: 0;
+    transition:
+      max-height 0.3s ease,
+      padding 0.3s ease;
+  }
+
+  .mega-menu-item.has-children.active > .mega-sub-menu {
+    max-height: 500px;
+    padding: 12px 0;
+    display: block;
+  }
+
+  /* ===== Sub menu text ===== */
+  .mega-sub-menu a#subtext {
+    color: #000;
+    padding: 2px 20px !important;
+    display: block;
+    font-size: 18px !important;
+    position: relative;
+  }
+
+  .mega-sub-menu a#subtext::after {
+    position: absolute;
+    left: 0;
+    bottom: 6px;
+    width: 0;
+    height: 2px;
+    background: #1e90ff;
+    transition: width 0.3s ease;
+  }
+
+  .mega-sub-menu a#subtext:hover::after {
+    width: 100%;
+  }
+
+  /* ===== Button ===== */
+  .menu-bttn {
+    width: 50%;
+    height: 100%;
+    margin-top: 30px !important;
+  }
+
+  #btnstyle {
+    display: inline-block;
+    margin-left: 20px !important;
+    background: #871414 !important;
+    color: #ff2f2f !important;
+    padding: 12px 26px !important;
+    border-radius: 3px;
+    font-size: 18px;
+  }
+
+  .mega-menu-item svg {
+    width: 24px;
+    height: 24px;
+  }
 }
 
 /* App ke main content ke liye */
 .main-content {
   flex: 1;
-  min-height: 500px;
+  min-height: 950px;
   width: 100%;
   max-width: 1364px;
   margin: 0 auto;
@@ -332,45 +622,46 @@
 
 /* Footer */
 .footer {
+  width: 100%;
   background: white;
-  padding: 20px 0;
-  margin: auto;
   display: block;
 }
 
 .footer-container {
-  min-width: 1100.73px;
+  max-width: 1364px !important;
   display: flex;
   margin: 0 auto;
+  gap: 80px !important;
   flex-direction: row; /* keep left and right in one row */
   justify-content: space-between; /* space between left & right */
   align-items: flex-start;
-  gap: 120px;
-  padding: 0 20px;
   flex-wrap: nowrap; /* prevent wrapping */
   box-sizing: border-box;
+  margin-bottom: 10px;
 }
 
 /* Left Section */
 .footer-left {
   color: black;
-  max-width: 594px; /* adjust as needed */
+  max-width: 680px;
   font-family: "Poppins", sans-serif;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 5px;
 }
 
 .footer-logo {
-  width: 100%; /* auto fit inside left section */
-  margin-bottom: 20px;
+  width: 98%;
+  margin-bottom: 10px;
 }
 
 .footer-text {
-  font-size: 22px;
+  max-width: 680px;
+  font-size: 18px;
   line-height: 1.6;
-  color: #000;
-  margin-bottom: 25px;
+  flex-wrap: wrap;
+  color: #444;
+  margin-bottom: 10px;
   font-family: "Poppins", sans-serif;
   font-weight: 400;
 }
@@ -381,8 +672,8 @@
 }
 
 .social-icons span {
-  width: 44px;
-  height: 44px;
+  width: 27px;
+  height: 27px;
   background: #8b5cf6;
   display: flex;
   justify-content: center;
@@ -395,11 +686,15 @@
 
 /* Right Section */
 .footer-right {
-  min-width: 416px; /* adjust if needed */
+  margin-top: 10px;
+  min-width: 350px;
   font-family: "Poppins", sans-serif;
   display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
   flex-direction: column;
-  gap: 20px;
+  margin-left: auto;
+  margin-bottom: 0 !important;
 }
 
 .footer-menu {
@@ -408,7 +703,8 @@
   flex-direction: column;
   list-style: none;
   padding: 0;
-  font-size: 20px;
+  align-items: flex-start;
+  font-size: 18px;
   line-height: 1.4;
   font-weight: 400;
   margin: 0;
@@ -417,14 +713,13 @@
 .footer-menu li {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 22px;
+  gap: 10px;
+  font-size: 20px;
   color: #6b0f1a;
   position: relative;
   cursor: pointer;
-  margin-bottom: 18px;
+  margin-bottom: 10px;
   font-weight: 500;
-  transition: color 0.2s ease;
 }
 
 /* Underline on hover only */
@@ -436,7 +731,6 @@
   width: 0;
   height: 2px;
   background: currentColor;
-  transition: width 0.1s ease; /* smooth animation */
 }
 
 .footer-menu li:hover::after {
@@ -446,14 +740,17 @@
 .footer-menu li svg {
   background: #ff2b2b;
   color: #040000;
-  width: 28px;
-  height: 28px;
-  padding: 6px;
+  width: 24px;
+  height: 24px;
+  padding: 2px 2px 2px 2px;
+  justify-content: center;
+  align-items: center;
   border-radius: 50%;
   font-size: 14px;
 }
 
 .copyright {
+  margin-top: 10px !important;
   font-size: 18px;
   color: #444;
   font-family: "Poppins", sans-serif;
@@ -461,18 +758,29 @@
 }
 
 /* Responsive */
-@media (max-width: 768px) {
+@media (max-width: 1500px) {
   .footer-container {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 30px;
-    padding: 20px;
+    width: 90%;
   }
-
-  .footer-left,
+}
+@media (max-width: 1000px) {
   .footer-right {
-    max-width: 100%;
-    align-items: center;
+    width: 300px;
+  }
+}
+@media (max-width: 770px) {
+  .footer-container {
+    display: flex;
+    flex-direction: column;
+  }
+  .footer-left {
+    width: 100%;
+    display: flex;
+    justify-content: center !important;
+  }
+  .footer-right {
+    display: flex;
+    justify-content: center;
+    width: 100%;
   }
 }
